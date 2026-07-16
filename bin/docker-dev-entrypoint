@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -e
+
+# Prepare the database (create + migrate) when the web container boots.
+# Idempotent: safe to run on every start.
+if [ "${SKIP_DB_PREPARE}" != "1" ]; then
+  ./bin/rails db:prepare
+fi
+
+# Remove a stale server PID if the container did not shut down cleanly.
+rm -f tmp/pids/server.pid
+
+exec "$@"

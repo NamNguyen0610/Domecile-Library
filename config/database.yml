@@ -1,0 +1,32 @@
+# PostgreSQL. Versions 9.5 and up are supported.
+#
+# Connection settings come from environment variables with local-friendly
+# fallbacks, so a fresh clone runs with `docker compose up` (which sets
+# DATABASE_HOST=db) and also works for a local Postgres on localhost.
+# These are non-secret dev/test values — real production secrets live elsewhere.
+#
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  # For details on connection pooling, see Rails configuration guide
+  # https://guides.rubyonrails.org/configuring.html#database-pooling
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
+  port: <%= ENV.fetch("DATABASE_PORT", 5432) %>
+  username: <%= ENV.fetch("DATABASE_USERNAME", "postgres") %>
+  password: <%= ENV.fetch("DATABASE_PASSWORD", "postgres") %>
+
+development:
+  <<: *default
+  database: domecile_library_development
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+  database: domecile_library_test
+
+production:
+  <<: *default
+  database: domecile_library_production
