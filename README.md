@@ -18,7 +18,7 @@ thị cho mọi người và có thể copy về library của mình; file priva
 
 ## Cách chạy
 
-### 1) Bằng Docker (khuyến nghị — clone là chạy, không cần key)
+### 1) Bằng Docker
 
 ```bash
 git clone <repo> && cd Domecile-Library
@@ -30,13 +30,7 @@ docker compose up                     # web tự chạy db:prepare khi boot
 docker compose run --rm web bin/rails "user:create[user@example.com,password]"
 ```
 
-Mở <http://localhost:3000> và đăng nhập bằng user vừa tạo.
-
-Cổng host: web `3000`, Vite HMR `3036`, Postgres `5433`, Redis `6380`.
-Cấu hình kết nối DB/Redis đã khai báo sẵn trong `docker-compose.yml` (non-secret) —
-**không cần `config/master.key`** ở development.
-
-### 2) Chạy thường (không Docker)
+### 2) Chạy thường
 
 Cần: Ruby 3.4.9, Node 20, pnpm 9, PostgreSQL, Redis chạy sẵn.
 
@@ -47,11 +41,7 @@ bin/rails db:prepare
 bin/dev                               # Rails (:3000) + Vite dev server song song
 bin/rails "user:create[user@example.com,password]"
 ```
-
-Mặc định kết nối `localhost:5432` / `redis://localhost:6379`. Nếu khác, override bằng
 biến môi trường: `DATABASE_HOST`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `REDIS_URL`.
-
-**Chạy test:** `bundle exec rspec` (hoặc `docker compose exec web bundle exec rspec`).
 
 ## Cấu trúc chính
 
